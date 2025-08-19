@@ -28,9 +28,9 @@ public class StringProcessorTest {
 
     @Test
     public void testNullInput() {
-        ReplacementStrategy strategy = new FrontCharStrategy();
-        assertThrows(NullPointerException.class, () -> StringProcessor.process(null, strategy));
-        ReplacementStrategy strategy1 = new DeleteStrategy();
-        assertThrows(NullPointerException.class, () -> StringProcessor.process(null, strategy1));
+        ReplacementStrategy frontCharStrategy = new FrontCharStrategy();
+        assertThrows(NullPointerException.class, () -> StringProcessor.process(null, frontCharStrategy));
+        ReplacementStrategy deleteStrategy = new DeleteStrategy();
+        assertThrows(NullPointerException.class, () -> StringProcessor.process(null, deleteStrategy));
     }
 }
