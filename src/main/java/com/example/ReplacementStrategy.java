@@ -1,62 +1,79 @@
 package com.example;
 
+import com.example.entity.ConsecutivePosition;
+import org.w3c.dom.Node;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
  * replace chars Strategy
  */
-public interface ReplacementStrategy {
+public abstract class ReplacementStrategy {
+    protected List<ConsecutivePosition> consecutiveChars;
+
     /**
      * remove chars function
+     *
      * @param input input chars
      * @return returns a string without three consecutive repeating letters
      */
-    String replaceConsecutiveChars(String input);
+    abstract String replaceChars(String input);
 
     /**
      * base algorithm Additional operations can be operated directly consumer
-     * @param input chars
+     *
+     * @param input    chars
      * @param consumer Additional operations
      * @return returns a string without three consecutive repeating letters
      */
-    default String removeConsecutiveChars(String input, Consumer<StringBuilder> consumer) {
+    public String removeConsecutiveChars(String input) {
+
         Objects.requireNonNull(input);
         //Program exit, length less than three, ends directly
         if (input.length() < 3) {
             return input;
         }
-        char[] charArray = input.toCharArray();
-        int slow = 0;//slow point
-        int fast = 1;//fast point
-        StringBuilder builder = new StringBuilder(); //output
-        while (slow <= fast && fast < charArray.length) {
-            if (charArray[slow] == charArray[fast]) {
-                fast++;
-            } else {
-                if (fast - slow < 3) {
-                    builder.append(input, slow, fast);
-                } else {
-// Greater than or equal to three, at this time you need to replace it with the letter before slow
-                    consumer.accept(builder);
-                }
-                slow = fast;
-            }
-
-        }
-        //Processing the last string
-        if (fast - slow < 3) {
-            builder.append(input, slow, fast);
-        } else {
-            consumer.accept(builder);
-        }
-
+        //Find consecutive characters
+        consecutiveChars = findConsecutiveChars(input);
+        //Replace consecutive characters
+        String s = replaceChars(input);
         //Recursive exit, ending with the same length
-        if (input.length() == builder.length()) {
+        if (input.length() == s.length()) {
             return input;
         }
 
-        return replaceConsecutiveChars(builder.toString());
+        return removeConsecutiveChars(s);
     }
+
+    /**
+     * Find the locations of three consecutive identical characters
+     *
+     * @param input input character
+     * @return Returns the position of three consecutive identical characters
+     */
+    public List<ConsecutivePosition> findConsecutiveChars(String input) {
+        List<ConsecutivePosition> result = new ArrayList<>();
+        int slow = 0;
+        for (int i = 1; i < input.length(); i++) {
+            char c = input.charAt(slow);
+            if (c != input.charAt(i)) {
+                if (i - slow >= 3) {
+                    ConsecutivePosition consecutivePosition = new ConsecutivePosition(slow, i - 1);
+                    result.add(consecutivePosition);
+                }
+                slow = i;
+            }
+        }
+        if (input.length() - slow >= 3) {
+            ConsecutivePosition consecutivePosition = new ConsecutivePosition(slow, input.length() - 1);
+            result.add(consecutivePosition);
+        }
+        return result;
+    }
+
+
 
 }
