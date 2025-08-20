@@ -1,12 +1,10 @@
 package com.example;
 
 import com.example.entity.ConsecutivePosition;
-import org.w3c.dom.Node;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 /**
  * replace chars Strategy
@@ -26,7 +24,6 @@ public abstract class ReplacementStrategy {
      * base algorithm Additional operations can be operated directly consumer
      *
      * @param input    chars
-     * @param consumer Additional operations
      * @return returns a string without three consecutive repeating letters
      */
     public String removeConsecutiveChars(String input) {
